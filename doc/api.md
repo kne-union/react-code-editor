@@ -29,7 +29,7 @@
 
 #### 全局配置
 
-组件支持通过 `window.MONACO_EDITOR_DIR` 全局变量配置 Monaco Editor 的路径：
+组件默认从 CDN 加载 `monaco-editor@0.52.2`（`@monaco-editor/loader` 默认的 0.55.1 在浏览器中加载会报错）。支持通过 `window.MONACO_EDITOR_DIR` 全局变量覆盖 Monaco Editor 的路径（需在引入组件前设置，离线部署时指向本地 monaco-editor 目录）：
 
 ```javascript
 window.MONACO_EDITOR_DIR = '/path/to/monaco-editor';

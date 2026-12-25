@@ -7,9 +7,16 @@ import { CheckIcon, FormatPainterIcon, LoadingIcon } from './icons';
 import withLocale from './withLocale';
 import style from './style.module.scss';
 
-if (window.MONACO_EDITOR_DIR) {
-  loader.config({ paths: { vs: `${ensureSlash(window.MONACO_EDITOR_DIR)}/min/vs` } });
-}
+/**
+ * @monaco-editor/loader 默认指向 monaco-editor@0.55.1，其 AMD 产物在浏览器中加载会抛
+ * `Cannot read properties of undefined (reading 'get')`，这里固定到验证可用的版本；
+ * 如需离线部署或升级版本，可通过 window.MONACO_EDITOR_DIR 覆盖。
+ */
+const DEFAULT_MONACO_EDITOR_DIR = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2';
+
+loader.config({
+  paths: { vs: `${ensureSlash(window.MONACO_EDITOR_DIR || DEFAULT_MONACO_EDITOR_DIR)}/min/vs` }
+});
 
 const FORMAT_ACTION_ID = 'editor.action.formatDocument';
 

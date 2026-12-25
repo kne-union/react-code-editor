@@ -10,7 +10,7 @@ CodeEditor 是基于 Monaco Editor 的代码编辑器组件，提供了强大的
 - 可自定义编辑器主题
 - 支持代码格式化
 - 可配置的编辑器高度
-- 支持外部 Monaco Editor 路径配置
+- 支持外部 Monaco Editor 路径配置（默认固定加载 CDN 上验证可用的 `monaco-editor@0.52.2`，可用 `window.MONACO_EDITOR_DIR` 覆盖）
 
 ### 使用场景
 
